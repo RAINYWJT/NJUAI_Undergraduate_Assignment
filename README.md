@@ -1,2 +1,2 @@
 # NJUAI-Undergraduate-Assignment-
-Some collection of NJUAI Undergraduate Assignment since 2022
+Some collections of NJUAI Undergraduate Assignment since 2022
