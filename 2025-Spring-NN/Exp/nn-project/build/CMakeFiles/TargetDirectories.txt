@@ -1,0 +1,4 @@
+/home/rainy/python/expbig/nn-project/build/CMakeFiles/ndarray_backend_cpu.dir
+/home/rainy/python/expbig/nn-project/build/CMakeFiles/ndarray_backend_cuda.dir
+/home/rainy/python/expbig/nn-project/build/CMakeFiles/edit_cache.dir
+/home/rainy/python/expbig/nn-project/build/CMakeFiles/rebuild_cache.dir

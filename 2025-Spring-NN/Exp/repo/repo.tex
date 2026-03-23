@@ -1,0 +1,306 @@
+% 请确保文件编码为utf-8，使用XeLaTex进行编译，或者通过overleaf进行编译
+
+\documentclass[answers]{exam}  % 使用此行带有作答模块
+% \documentclass{exam} % 使用此行只显示题目
+
+\usepackage{xeCJK}
+\usepackage{zhnumber}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{enumitem} % 控制列表样式
+\usepackage{listings}
+\usepackage{float}
+
+\title{2025神经网络 \\ 大作业实验报告}
+\date{2025.5.1}
+\pagestyle{headandfoot}
+\author{人工智能学院 221300079 王俊童}
+\firstpageheadrule
+\firstpageheader{南京大学}{2025神经网络}{大作业}
+\runningheader{南京大学}
+{2025神经网络}
+{大作业}
+\runningheadrule
+\firstpagefooter{}{第\thepage\ 页（共\numpages 页）}{}
+\runningfooter{}{第\thepage\ 页（共\numpages 页）}{}
+
+% no box for solutions
+% \unframedsolutions
+
+\setlength\linefillheight{.5in}
+
+% \renewcommand{\solutiontitle}{\noindent\textbf{答：}}
+\renewcommand{\solutiontitle}{\noindent\textbf{解：}\par\noindent}
+
+\renewcommand{\thequestion}{\zhnum{question}}
+\renewcommand{\questionlabel}{\thequestion .}
+\renewcommand{\thepartno}{\arabic{partno}}
+\renewcommand{\partlabel}{\thepartno .}
+
+\def\dist{{\mathrm{dist}}}
+\def\x{{\boldsymbol{x}}}
+\def\w{{\boldsymbol{w}}}
+
+
+\begin{document}
+% \normalsize
+
+% 实现ppt中列举的TensorOp子类并测试；
+% 实现ppt中列举的Module、Optimizer、Scheduler子类；
+% 使用简易框架在MNIST\CIFAR-10数据集上进行ResMLP实验，实现模型存储和读取，测试阶段不计算梯度。
+
+
+
+\maketitle
+
+
+配置如下：
+\begin{itemize}
+    \item Ubuntu 20.04
+    \item CUDA 12.7
+    \item gcc 12.2.0
+    \item cmake 4.0.2
+\end{itemize}
+
+\section{任务一：实现ppt中列举的TensorOp子类并测试}
+
+已在ops\_mathematic里面实现所有子类的实现问题。下面是测试结果：
+\begin{itemize}
+    \item 两个Add的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/add.png}
+        \label{Add}
+        \caption{Add}
+    \end{figure}
+    \item mul的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/mul.png}
+        \label{mul}
+        \caption{mul}
+    \end{figure}
+    \item pow的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/pow.png}
+        \label{pow}
+        \caption{pow}
+    \end{figure}
+    \item div的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/div.png}
+        \label{div}
+        \caption{div}
+    \end{figure}
+    \item trans的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/trans.png}
+        \label{trans}
+        \caption{trans}
+    \end{figure}
+    \item reshape的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/reshap.png}
+        \label{reshape}
+        \caption{reshape}
+    \end{figure}
+    \item boardcast的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/boardcast.png}
+        \label{boardcast}
+        \caption{boardcast}
+    \end{figure}
+    \item summation的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/summation.png}
+        \label{summation}
+        \caption{summation}
+    \end{figure}
+    \item matmul的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/matmul.png}
+        \label{matmul}
+        \caption{matmul}
+    \end{figure}
+    \item neg的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/neg.png}
+        \label{neg}
+        \caption{neg}
+    \end{figure}
+    \item grad的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/grad.png}
+        \label{grad}
+        \caption{grad}
+    \end{figure}
+\end{itemize}
+
+当然这个模块是有一些问题的，其中一开始我实现的summation，transpose，power都有些问题，比如我的power一开始是找不到定义的，我不知道是不是用了之前的框架之类的完全就实现不了。所以我就去纠错，最后找到了ndarray的源文件里面去，发现实现确实是有问题的，导致了没有定义，不是到是不是隐藏的一些坑让我们故意去找的，因为TODO并没有这个问题的描述。后来我自己找了这三个位置出现的代码进行修改，最后全部改过关了，不得不说可能框架有变动，比如transformer这个东西根本就没有提及，所以里面有不明确的调用，这是确实存在一些问题的。当然修改之后第一部分都通关了。
+
+\section{任务二：实现ppt中列举的Module、Optimizer、Scheduler子类}
+我们分三个子模块分别进行测试，下面是测试结果：
+\subsection{Module}
+首先是module模块，根据要求，我们实现以下的部分，运行结果放下面了：
+\begin{itemize}
+    \item linear的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/linear.png}
+        \label{linear}
+        \caption{linear}
+    \end{figure}
+    \item flatten的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/flatten.png}
+        \label{flatten}
+        \caption{flatten}
+    \end{figure}
+    \item relu的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/relu.png}
+        \label{relu}
+        \caption{relu}
+    \end{figure}
+    \item sequential的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/sequential.png}
+        \label{sequential}
+        \caption{sequential}
+    \end{figure}
+    \item softmax,crossentropy的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/soft.png}
+        \label{softmax,crossentropy}
+        \caption{softmax,crossentropy}
+    \end{figure}
+    \item binarycrossentropy,mseloss的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/binary.png}
+        \label{binarycrossentropy,mseloss}
+        \caption{binarycrossentropy,mseloss}
+    \end{figure}
+    \item batchnorm1d, batchnorm2d的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/batchnorm.png}
+        \label{batchnorm}
+        \caption{batchnorm}
+    \end{figure}
+    \item layernorm1d的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/layernorm.png}
+        \label{layernorm}
+        \caption{layernorm}
+    \end{figure}
+    \item dropout, residual的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/drop.png}
+        \label{dropout, residual}
+        \caption{dropout, residual}
+    \end{figure}
+\end{itemize}
+
+这个写了我一个星期才写好，原因是里面有的bug是真的难解决，因为cpu和numpy的后端不一样，所以需要使用的时候统一，这个是遇到的最大的bug，其余的就还行。
+
+\subsection{Optimizer}
+
+然后是Optimizer模块，根据要求，我们实现以下的部分，运行结果放下面了：
+\begin{itemize}
+    \item 三合一sgd的测试：其中包含基础sgd，L2正则化sgd，动量法sgd
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/sgd.png}
+        \label{sgd}
+        \caption{sgd}
+    \end{figure}
+    \item adam的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/adam.png}
+        \label{adam}
+        \caption{adam}
+    \end{figure}
+\end{itemize}
+
+在这个地方需要注意的一个关键点是，我们的数据做sgd在32位浮点数的情况下，需要注意精度问题，所以我们要允许一定的误差存在，这样做出来才对。
+
+\subsection{Scheduler}
+
+然后是Scheduler模块，根据要求，我们实现以下的部分，运行结果放下面了：
+\begin{itemize}
+    \item stepdecay的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/stepdecay.png}
+        \label{stepdecay}
+        \caption{stepdecay}
+    \end{figure}
+    \item linearwarmup的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/linearwarmup.png}
+        \label{linearwarmup}
+        \caption{linearwarmup}
+    \end{figure}
+    \item cosine的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/cosine.png}
+        \label{cosine}
+        \caption{cosine}
+    \end{figure}
+\end{itemize}
+
+这个比较简单，也没有什么特别需要注意的相当于近似这种。
+
+\section{任务三：使用简易框架在MNIST、CIFAR-10数据集上进行ResMLP实验，实现模型存储和读取，测试阶段不计算梯度。}
+
+然后是Scheduler模块，根据要求，我们实现以下的部分，运行结果放下面了：
+\begin{itemize}
+    \item mnist：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/mnist.png}
+        \label{mnist}
+        \caption{mnist}
+    \end{figure}
+    \item CIFAR10的测试：
+    \begin{figure}[H]
+        \centering
+        \includegraphics{pic/cifar10.png}
+        \label{cifar10}
+        \caption{cifar10}
+    \end{figure}
+\end{itemize}
+
+唯一有一个问题是，我是不是实现的太弱了，导致这个正确率不高。我也不太清楚怎么回事，不知道是不是手写和实际的torch之间差了很多优化。。。
+
+\section{总结}
+
+整个项目历尽20多天，从五月初做到28号，实在是不容易，其中各种框架兼容性和代码都是手动去调整的。虽说可以用开源代码，但是没啥用，所以最后基本很多都是手搓的，比较复杂的一个框架。基本让我温习了一次torch的使用和整个torch的运行框架是怎么回事。当然其中也遇到了不小的一些问题和麻烦，debug一个bug找几天，不是类型错了就是一开始写错了，整个搭建流程也是比较复杂，总之就是不太容易。
+
+最后整个模型的效果可以详见jupyter文件，实在是太复杂了，写这种测试都是想了好久。总之还是不错的，测试应该没有大问题，都能通过。
+
+\end{document}

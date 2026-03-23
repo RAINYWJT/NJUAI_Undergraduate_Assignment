@@ -1,0 +1,7 @@
+\BOOKMARK [1][-]{section.1}{任务一：实现ppt中列举的TensorOp子类并测试}{}% 1
+\BOOKMARK [1][-]{section.2}{任务二：实现ppt中列举的Module、Optimizer、Scheduler子类}{}% 2
+\BOOKMARK [2][-]{subsection.2.1}{Module}{section.2}% 3
+\BOOKMARK [2][-]{subsection.2.2}{Optimizer}{section.2}% 4
+\BOOKMARK [2][-]{subsection.2.3}{Scheduler}{section.2}% 5
+\BOOKMARK [1][-]{section.3}{任务三：使用简易框架在MNIST、CIFAR-10数据集上进行ResMLP实验，实现模型存储和读取，测试阶段不计算梯度。}{}% 6
+\BOOKMARK [1][-]{section.4}{总结}{}% 7
